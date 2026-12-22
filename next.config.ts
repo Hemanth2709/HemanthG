@@ -1,5 +1,13 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+/** `next dev` only: the local WebIntel server (see src/app/layout.tsx). */
+const webIntelDev = isDev ? " http://localhost:3000" : "";
+
+/** `next dev` only: its bundles are evaluated with eval(), so hydration needs it. */
+const evalDev = isDev ? " 'unsafe-eval'" : "";
+
 /**
  * Security headers for every response (docs/portfolio-build/10-security-posture.md).
  *
@@ -10,11 +18,11 @@ import type { NextConfig } from "next";
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${evalDev}${webIntelDev}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${webIntelDev}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

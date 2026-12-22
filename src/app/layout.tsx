@@ -89,12 +89,26 @@ function PersonJsonLd() {
   );
 }
 
+/** WebIntel widget from a locally running server. Never rendered in production builds. */
+function WebIntelDevWidget() {
+  if (process.env.NODE_ENV !== "development") return null;
+
+  return (
+    <script
+      src="http://localhost:3000/widget/v1/widget.js"
+      data-widget-key="wk_0e6d2b7570e1cdf0aa1da7281b34c19e"
+      async
+    />
+  );
+}
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${plexMono.variable}`}>
       <body>
         <PersonJsonLd />
         {children}
+        <WebIntelDevWidget />
       </body>
     </html>
   );
